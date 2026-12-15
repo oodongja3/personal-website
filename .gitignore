@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.turbo/
+.multica/
+.pi/
+.env*
+!.env.example

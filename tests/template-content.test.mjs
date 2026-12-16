@@ -11,6 +11,14 @@ const sourceUnderTest = process.env.TEST_LEGACY_WORDMARK === "1"
 
 assert.match(sourceUnderTest, /className="wordmark"[^<]*>ALEX <span>RIVERA<\/span><\/a>/);
 assert.match(sourceUnderTest, /aria-label="Email Alex Rivera"/);
+assert.match(page, /className="patriotic-banner(?: shell)?"/);
+const topAnchorMatches = page.match(/id="top"/g) ?? [];
+assert.equal(topAnchorMatches.length, 1, "homepage must expose one #top anchor");
+assert.ok(page.indexOf('id="top"') < page.indexOf('className="patriotic-banner'), "#top anchor must precede the patriotic banner");
+assert.match(page, /中华人民共和国万岁/);
+assert.match(page, /世界人民大团结万岁/);
+assert.match(page, /src="\/patriotic-banner\.svg"/);
+assert.match(css, /\.patriotic-banner/);
 assert.match(sourceUnderTest, /© 2024 Alex Rivera/);
 assert.match(sourceUnderTest, /title: "Alex Rivera — Photographer"/);
 assert.doesNotMatch(sourceUnderTest, /\bMara\b|\bEllis\b/i);

@@ -19,11 +19,14 @@ const mailtos = [...page.matchAll(/mailto:([^" ]+)/g)].map(([, address]) => addr
 assert.deepEqual(mailtos, ["hello@example.com", "hello@example.com", "hello@example.com"]);
 assert.match(page, /hello@example\.com <ArrowUpRight/);
 assert.match(page, /IntersectionObserver/);
-assert.match(page, /aria-current=\{activeSection === "work" \? "page"/);
-assert.match(page, /aria-current=\{activeSection === "about" \? "page"/);
-assert.match(page, /aria-current=\{activeSection === "contact" \? "page"/);
-assert.match(css, /\.nav-links a\[aria-current="page"\]/);
-assert.match(css, /:active/);
+assert.match(page, /aria-current=\{activeSection === "work" \? "location"/);
+assert.match(page, /aria-current=\{activeSection === "about" \? "location"/);
+assert.match(page, /aria-current=\{activeSection === "contact" \? "location"/);
+assert.match(css, /\.nav-links a\[aria-current="location"\]/);
+const textLinkHover = css.indexOf(".text-link:hover");
+const textLinkActive = css.indexOf(".text-link:active");
+assert.ok(textLinkHover >= 0 && textLinkActive > textLinkHover, "text-link active must follow hover in the cascade");
+assert.match(css.slice(textLinkActive), /transform:\s*translateY\(1px\)/);
 
 // Theme accessibility and motion guardrails
 assert.match(css, /--page-bg:\s*#050A18/);

@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 
 const images = {
@@ -13,8 +16,29 @@ function Placeholder({ src, alt, className = "" }: { src: string; alt: string; c
 }
 
 export default function Home() {
+  const [activeSection, setActiveSection] = useState("top");
+
+  useEffect(() => {
+    const sections = ["top", "work", "about", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.5, 0.9] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const navigateTo = (section: string) => setActiveSection(section);
+
   return <main>
-    <nav className="nav shell"><a className="wordmark" href="#top">ALEX <span>RIVERA</span></a><div className="nav-links"><a href="#work">Selected work</a><a href="#about">About</a><a href="#contact">Contact</a></div><a className="nav-mail" href="mailto:hello@example.com" aria-label="Email Alex Rivera"><Mail size={17} strokeWidth={1.5} /></a></nav>
+    <nav className="nav shell"><a className="wordmark" href="#top" onClick={() => navigateTo("top")}>ALEX <span>RIVERA</span></a><div className="nav-links"><a href="#work" aria-current={activeSection === "work" ? "location" : undefined} onClick={() => navigateTo("work")}>Selected work</a><a href="#about" aria-current={activeSection === "about" ? "location" : undefined} onClick={() => navigateTo("about")}>About</a><a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={() => navigateTo("contact")}>Contact</a></div><a className="nav-mail" href="mailto:hello@example.com" aria-label="Email Alex Rivera"><Mail size={17} strokeWidth={1.5} /></a></nav>
 
     <section className="hero shell" id="top"><div className="hero-copy"><p className="eyebrow">Photographer · London / Everywhere</p><h1>Images with<br /><em>room to breathe.</em></h1><p className="intro">I photograph people, spaces, and the small details that make a place feel like itself.</p><a className="text-link" href="#work">Explore the work <ArrowDown size={15} /></a></div><div className="hero-image"><Placeholder src={images.hero} alt="Woman in a softly lit room, placeholder image" /><span className="image-note">01 / 04</span></div></section>
 

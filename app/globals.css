@@ -43,7 +43,9 @@ a { color: inherit; }
 .nav-links { display: flex; gap: 36px; margin-left: 100px; }
 .nav a { text-decoration: none; }
 .nav-links a, .nav-mail { font-size: 12px; color: var(--muted); transition: color .2s ease, background-color .2s ease; }
-.nav-links a:hover, .nav-mail:hover { color: var(--text); }
+.nav-links a:hover, .nav-mail:hover, .wordmark:hover, .footer a:hover { color: #b9d1ff; }
+.nav-links a[aria-current="page"] { color: var(--text); font-weight: 500; }
+.nav-links a:active, .nav-mail:active, .wordmark:active, .text-link:active, .contact-link:active, .footer a:active { transform: translateY(1px); }
 .hero { min-height: 670px; display: grid; grid-template-columns: 45% 55%; align-items: center; gap: 5%; }
 .hero-copy { padding: 70px 0; }
 .eyebrow, .muted, .caption, .pricing-note {

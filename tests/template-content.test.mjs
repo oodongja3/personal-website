@@ -4,9 +4,16 @@ import { readFile } from "node:fs/promises";
 const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
 const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
 const source = `${page}\n${layout}`;
+const sourceUnderTest = process.env.TEST_LEGACY_WORDMARK === "1"
+  ? source.replace("ALEX <span>RIVERA</span>", "MARA <span>ELLIS</span>")
+  : source;
 
-assert.match(source, /Alex Rivera/);
-assert.match(source, /hello@example\.com/);
-assert.doesNotMatch(source, /Mara Ellis|maraellis\.studio/);
-assert.match(page, /mailto:hello@example\.com/);
-assert.match(layout, /title: "Alex Rivera — Photographer"/);
+assert.match(sourceUnderTest, /className="wordmark"[^>]*>ALEX <span>RIVERA<\/span><\/a>/);
+assert.match(sourceUnderTest, /aria-label="Email Alex Rivera"/);
+assert.match(sourceUnderTest, /© 2024 Alex Rivera/);
+assert.match(sourceUnderTest, /title: "Alex Rivera — Photographer"/);
+assert.doesNotMatch(sourceUnderTest, /\bMara\b|\bEllis\b/i);
+
+const mailtos = [...page.matchAll(/mailto:([^" ]+)/g)].map(([, address]) => address);
+assert.deepEqual(mailtos, ["hello@example.com", "hello@example.com", "hello@example.com"]);
+assert.match(page, /hello@example\.com <ArrowUpRight/);

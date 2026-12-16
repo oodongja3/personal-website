@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mara Ellis — Photographer",
+  title: "Alex Rivera — Photographer",
   description: "Quiet, considered photography for people, places, and the in-between.",
 };
 
